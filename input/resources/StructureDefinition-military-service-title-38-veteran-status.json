@@ -1,0 +1,69 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "military-service-title-38-veteran-status",
+  "url": "http://hl7.org/fhir/us/quality-core/StructureDefinition/military-service-title-38-veteran-status",
+  "name": "Title38VeteranStatus",
+  "title": "Title 38 Veteran Status",
+  "status": "active",
+  "description": "Indicates whether a person has been confirmed as a [Title 38 Veteran](https://www.ecfr.gov/current/title-38), using the codes \"confirmed\" or \"not-confirmed\" from the [US Title 38 Veteran Status value set](http://terminology.hl7.org/ValueSet/us-title-38-veteran-status). This extension aligns with and supports representing the response of the VA's [Veteran Confirmation API](https://developer.va.gov/explore/api/veteran-confirmation/docs?version=current). Confirming a Veteran's status can help determine eligibility for discounts, services, preferential treatment, and certain jobs or education programs. A status of \"not confirmed\" does not necessarily mean that a person is not a Veteran. A person may have served without being entitled to the VA benefits of a Title 38 Veteran, or more research may be required to determine their status. This extension replaces the deprecated [us-veteran-status](http://hl7.org/fhir/us/military-service/StructureDefinition-military-service-veteran-status.html) boolean extension.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "US",
+          "display": "United States of America"
+        }
+      ]
+    }
+  ],
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "Patient"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Title 38 Veteran status (confirmed | not-confirmed)",
+        "definition": "Indicates whether a person has been confirmed as a [Title 38 Veteran](https://www.ecfr.gov/current/title-38). A status of \"not confirmed\" does not necessarily mean that a person is not a Veteran. A person may have served without being entitled to the VA benefits of a Title 38 Veteran, or more research may be required to determine their status.",
+        "comment": "This value represents a status confirmed by the VA (for example, the response of the VA Veteran Confirmation API), not a self-attested status.",
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://hl7.org/fhir/us/quality-core/StructureDefinition/military-service-title-38-veteran-status"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "valueSet": "http://terminology.hl7.org/ValueSet/us-title-38-veteran-status"
+        },
+        "mustSupport": true
+      }
+    ]
+  }
+}
