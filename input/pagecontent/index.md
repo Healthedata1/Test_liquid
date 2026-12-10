@@ -2,6 +2,10 @@
 
 testbed for ideas....
 
+- page.name  = {{page.name}}
+
+- page.path = {{page.path}}
+
 #### FOO
 
 using http:
@@ -101,3 +105,5 @@ without markdown filter
   {{forloop.index0}}: {{ member }}
 {% endfor %}
 
+{% assign profile_meta_row = site.data.us_core_reqs | where:"key", "CONF-0001" | first %}
+Debug: [{{ profile_meta_row["Is_New"] }}] type test: {% if profile_meta_row.Is_New == "TRUE" %}TRUTHY{% else %}FALSY{% endif %}

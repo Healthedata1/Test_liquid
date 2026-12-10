@@ -74,12 +74,6 @@
       "id": "hl7_fhir_uv_smart_app_launch"
     },
     {
-      "id": "vsac",
-      "packageId": "us.nlm.vsac",
-      "uri": "http://fhir.org/packages/us.nlm.vsac/ImplementationGuide/us.nlm.vsac",
-      "version": "0.3.0"
-    },
-    {
       "id": "uscdcphinvads",
       "packageId": "us.cdc.phinvads",
       "uri": "http://fhir.org/packages/us.cdc.phinvads/ImplementationGuide/us.cdc.phinvads",
@@ -87,64 +81,50 @@
     }
   ],
   "definition": {
-    "grouping": [
-      {
-        "id": "TestExamples",
-        "name": "Test Examples",
-        "description": "Examples for Testing Stuff Out!!!"
-      }
-    ],
     "resource": [
       {
         "reference": {
-          "reference": "Requirements/client-requirements"
+          "reference": "Bundle/collection-signature-example"
         },
         "exampleBoolean": false,
-        "name": "Client Requirements"
+        "name": "collection-signature-example"
       },
       {
         "reference": {
-          "reference": "Patient/deceased-example"
-        },
-        "description": "This is a deceased patient example for the *US Core Patient Profile*.",
-        "name": "Deceased Patient Example",
-        "exampleCanonical": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient",
-        "groupingId": "TestExamples"
-      },
-      {
-        "reference": {
-          "reference": "Requirements/example-requirements"
+          "reference": "Bundle/document-signature-example"
         },
         "exampleBoolean": false,
-        "name": "Example Requirements Resource"
+        "name": "document-signature-example"
       },
       {
         "reference": {
-          "reference": "Basic/example-requirements-backport"
+          "reference": "Patient/example"
         },
+        "description": "**This** is a [patient](https://hl7.org/fhir/patient.html) example for the *US Core Patient Profile*.\n- FOO\n- BAR\n",
+        "name": "Patient Example",
+        "exampleCanonical": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient"
+      },
+      {
+        "reference": {
+          "reference": "StructureDefinition/military-service-title-38-veteran-status"
+        },
+        "description": "Indicates whether a person has been confirmed as a [Title 38 Veteran](https://www.ecfr.gov/current/title-38), using the codes \"confirmed\" or \"not-confirmed\" from the [US Title 38 Veteran Status value set](http://terminology.hl7.org/ValueSet/us-title-38-veteran-status). This extension aligns with and supports representing the response of the VA's [Veteran Confirmation API](https://developer.va.gov/explore/api/veteran-confirmation/docs?version=current). Confirming a Veteran's status can help determine eligibility for discounts, services, preferential treatment, and certain jobs or education programs. A status of \"not confirmed\" does not necessarily mean that a person is not a Veteran. A person may have served without being entitled to the VA benefits of a Title 38 Veteran, or more research may be required to determine their status. This extension replaces the deprecated [us-veteran-status](http://hl7.org/fhir/us/military-service/StructureDefinition-military-service-veteran-status.html) boolean extension.",
         "exampleBoolean": false,
-        "name": "example-requirements-backport"
+        "name": "Title 38 Veteran Status"
       },
       {
         "reference": {
-          "reference": "Practitioner/practitioner-1"
+          "reference": "StructureDefinition/us-core-allergyintolerance"
         },
-        "description": "This is a practitioner 1 example for the *US Core Practitioner Profile*.",
-        "name": "Practitioner 1 Example",
-        "exampleCanonical": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
-      },
-      {
-        "reference": {
-          "reference": "ValueSet/proc_codes"
-        },
-        "description": "This value set includes All LOINC codes defined as type \"clinical,\" therefore excluding laboratory tests, survey instruments, and claims documents. This includes observables such as vital signs, hemodynamics, intake/output, EKG, obstetric ultrasound, and cardiac echo, and includes discrete and narrative diagnostic observations and reports.",
+        "description": "The US Core AllergyIntolerance Profile inherits from the FHIR [AllergyIntolerance](https://hl7.org/fhir/R4/allergyintolerance.html) resource; refer to it for scope and usage definitions. This profile sets minimum expectations for the AllergyIntolerance resource to record, search, and fetch allergies/adverse reactions associated with a patient. It specifies which core elements, extensions, vocabularies, and value sets **SHALL** be present and constrains how the elements are used. Providing the floor for standards development for specific use cases promotes interoperability and adoption.",
         "exampleBoolean": false,
-        "name": "Procedure Codes"
+        "name": "US Core AllergyIntolerance Profile"
       },
       {
         "reference": {
           "reference": "Requirements/us-core-server"
         },
+        "description": "This [Requirements](https://hl7.org/fhir/R5/requirements.html) resource lists the US Core Responder (Server) requirements defined in the US Core Implementation Guide narrative sections. These requirements represent the regulatory, business, functional, and technical specifications that design artifacts must meet to ensure interoperability. See the [US Core Certifying System Requirements](Requirements-us-core-certifying-system.html) for the *additional requirements* for systems certifying for Office of the National Coordinator for Health Information Technology (ONC) Health IT Certification (g)(10) certification.",
         "exampleBoolean": false,
         "name": "US Core Server Requirements"
       }
@@ -225,6 +205,10 @@
         "value": "input/intro-notes"
       },
       {
+        "code": "path-pages",
+        "value": "input/pagecontent"
+      },
+      {
         "code": "path-liquid",
         "value": "liquid"
       },
@@ -245,12 +229,8 @@
         "value": "true"
       },
       {
-        "code": "ipa-comparison",
-        "value": "{current}"
-      },
-      {
-        "code": "ips-comparison",
-        "value": "{current}"
+        "code": "signatures-using-r6-method",
+        "value": "false"
       },
       {
         "code": "propagate-status",

@@ -12,15 +12,15 @@
 			<p>example meta data</p>
 			<ul>
 			{% for i in Patient.meta.extension %}
-				<li>{{ forLoop.index }}) {{ i.value }}  {{ i.value||upcase }}  </li>
+				<li>{{ forLoop.index }} i.value = {{ i.value }}  </li>
+				<li>i.value \| markdownify = {{ i.value | markdownify }} </li>
+				<li>i.value \|\| markdownify = {{ i.value || markdownify }} </li>
+				<li>i.value\|upcase =  {{ i.value|upcase }}  </li>
+				<li>i.value\|\|upcase =  {{ i.value||upcase }}  </li>
 		    {% endfor %}
 			</ul>
 
 
-            prepend example:  {{ Patient.id || prepend: "foo" }}
+             <!-- this does not work  prepend example with "|" :  { { Patient.id | prepend: "foo" } } --></div>
 
-
-
-  <!-- this include does not work :-(
-  nor does "{ % comment % } my comment { % endcomment % }" :-( --></div>
-
+  <!-- this does not  work "{ % comment % } my comment { % endcomment % }" --></div>

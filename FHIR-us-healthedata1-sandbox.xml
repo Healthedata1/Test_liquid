@@ -4,13 +4,12 @@
 <artifactPageExtension value="-definitions"/>
 <artifactPageExtension value="-examples"/>
 <artifactPageExtension value="-mappings"/>
-<artifact id="Requirements/client-requirements" key="Requirements-client-requirements" name="Client Requirements"/>
-<artifact id="Patient/deceased-example" key="Patient-deceased-example" name="Deceased Patient Example"/>
-<artifact id="Requirements/example-requirements" key="Requirements-example-requirements" name="Example Requirements Resource"/>
-<artifact id="Practitioner/practitioner-1" key="Practitioner-practitioner-1" name="Practitioner 1 Example"/>
-<artifact id="ValueSet/proc_codes" key="ValueSet-proc_codes" name="Procedure Codes"/>
+<artifact id="Patient/example" key="Patient-example" name="Patient Example"/>
+<artifact id="StructureDefinition/military-service-title-38-veteran-status" key="StructureDefinition-military-service-title-38-veteran-status" name="Title 38 Veteran Status"/>
+<artifact id="StructureDefinition/us-core-allergyintolerance" key="StructureDefinition-us-core-allergyintolerance" name="US Core AllergyIntolerance Profile"/>
 <artifact id="Requirements/us-core-server" key="Requirements-us-core-server" name="US Core Server Requirements"/>
-<artifact id="Basic/example-requirements-backport" key="Basic-example-requirements-backport" name="example-requirements-backport"/>
+<artifact id="Bundle/collection-signature-example" key="Bundle-collection-signature-example" name="collection-signature-example"/>
+<artifact id="Bundle/document-signature-example" key="Bundle-document-signature-example" name="document-signature-example"/>
 <page key="NA" name="(NA)"/>
 <page key="many" name="(many)"/>
 <page key="artifacts" name="Artifacts Summary"/>

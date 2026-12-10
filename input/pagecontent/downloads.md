@@ -58,6 +58,8 @@ This table lists the requirements defined in the US Core Implementation Guide's 
 
   *If a requirement is removed for some reason, its ID is retired and its Conformance is updated to DEPRECATED.
 
+{%raw%}
+
 <!-- ==================================================================
 This liquid script creates a US Core requirements table using input data from input/data/us_core_reqs.csv which derived from the US Core Server v8.0.0 Specification Requirements which can be downloaded here: https://github.com/inferno-framework/us-core-test-kit/blob/main/lib/us_core_test_kit/requirements/hl7.fhir.us.core_8.0.0_reqs.xlsx
 
@@ -105,7 +107,7 @@ Mapping: actor -> Requirements.actor"  NOTE updated to be "Server|Client|Both" s
 The script sorts and selects the table data and allows for highlighting new and updated content.
 ================================================================== -->
 
-<table class="grid">
+<!-- {% raw %} <table class="grid">
 <thead>
 <tr>
 <th>ID</th>
@@ -135,6 +137,6 @@ Only</th>
 </table>
 
 <!-- =============================== end liquid =================================== -->
-
+{%endraw%}
 
 {% include link-list.md %}
