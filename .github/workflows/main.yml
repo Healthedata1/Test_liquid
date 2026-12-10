@@ -1,37 +1,81 @@
-# This is a basic workflow to build a FHIR-IG and deplay the output to the gh-pages branch
-# and publish on Git Hub Pages everytime it is pushed to the main branch
-# set up GitHub Page to publish from the "gh-pages" branch like this:
+# Build a FHIR IG and deploy the output to the gh-pages branch for GitHub Pages
+# on every push to main. PRs build only (no deploy).
+# Set GitHub Pages to publish from the "gh-pages" branch:
 # https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch
 
 name: Build and Deploy
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
-        uses: actions/checkout@v3
-      - name: FHIR IG Action   # action from the GitHub Marketplace
-        # uses: Healthedata1/fhir-ig-action@v0.3.0-alpha
-        uses: qligier/fhir-ig-action@feature_memory_debug
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # --- Build the IG (replaces the third-party FHIR IG Action) ---
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+
+      - name: Install Ruby
+        uses: actions/setup-ruby@v1
+        with: { ruby-version: "3.3" }
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with: { node-version: "20" }
+
+      - name: Install Jekyll and SUSHI
+        run: |
+          gem install jekyll
+          npm install -g fsh-sushi@3.2.0
+
+      - name: Download IG Publisher
+        run: curl -fL -o publisher.jar https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar
+
+      - name: Build IG
+        run: java -Xmx8G -jar publisher.jar -ig .
+
+       - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          java-flags: "-Xmx4G"
-          sushi: "3.2.0"
-        
-      - name: Deploy to GitHub Pages  # action from the GitHub Marketplace
-        uses: JamesIves/github-pages-deploy-action@v4.4.3
+          name: qa-report
+          path: output/qa*.html
+          if-no-files-found: ignore
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
         with:
-          folder: output # deploy from the prior step
+          path: output
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build-and-deploy
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5      with:
+          folder: output
